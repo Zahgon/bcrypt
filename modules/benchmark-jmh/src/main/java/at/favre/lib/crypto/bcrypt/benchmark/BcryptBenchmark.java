@@ -5,7 +5,6 @@ import at.favre.lib.bytes.Bytes;
 import at.favre.lib.crypto.bcrypt.BCrypt;
 import com.github.fzakaria.ascii85.Ascii85;
 import org.openjdk.jmh.annotations.*;
-
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.TimeUnit;
@@ -20,31 +19,35 @@ import java.util.concurrent.TimeUnit;
 public class BcryptBenchmark {
 
     private AbstractBcrypt favreBcrypt = new FavreBcrypt();
+
     private AbstractBcrypt jBcrypt = new JBcrypt();
+
     private AbstractBcrypt bcBcrypt = new BC();
 
-    @Param({"5", "6", "8", "10", "12", "14"})
+    @Param({ "5", "6", "8", "10", "12", "14" })
     public int cost;
+
     public byte[] pw = Bytes.random(36).encode(new BinaryToTextEncoding.Encoder() {
+
         @Override
         public String encode(byte[] bytes, ByteOrder byteOrder) {
-            return Ascii85.encode(bytes);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }).getBytes(StandardCharsets.US_ASCII);
 
     @Benchmark
     public byte[] benchmarkBcBcrypt() {
-        return benchmark(bcBcrypt, cost, Bytes.wrap(pw).copy().array());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public byte[] benchmarkFavreBcrypt() {
-        return benchmark(favreBcrypt, cost, Bytes.wrap(pw).copy().array());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public byte[] benchmarkJBcrypt() {
-        return benchmark(jBcrypt, cost, Bytes.wrap(pw).copy().array());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private byte[] benchmark(AbstractBcrypt bcrypt, int logRounds, byte[] pw) {
@@ -52,27 +55,31 @@ public class BcryptBenchmark {
     }
 
     static final class FavreBcrypt implements AbstractBcrypt {
+
         @Override
         public byte[] bcrypt(int cost, byte[] password) {
-            return BCrypt.withDefaults().hash(cost, password);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     static final class JBcrypt implements AbstractBcrypt {
+
         @Override
         public byte[] bcrypt(int cost, byte[] password) {
-            return org.mindrot.jbcrypt.BCrypt.hashpw(new String(password, StandardCharsets.UTF_8), org.mindrot.jbcrypt.BCrypt.gensalt(cost)).getBytes(StandardCharsets.UTF_8);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     static final class BC implements AbstractBcrypt {
+
         @Override
         public byte[] bcrypt(int cost, byte[] password) {
-            return org.bouncycastle.crypto.generators.BCrypt.generate(Bytes.from(password).append((byte) 0).array(), Bytes.random(16).array(), cost);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     interface AbstractBcrypt {
+
         byte[] bcrypt(int cost, byte[] password);
     }
 }

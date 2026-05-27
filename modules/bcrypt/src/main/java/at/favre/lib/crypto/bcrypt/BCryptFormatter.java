@@ -1,7 +1,6 @@
 package at.favre.lib.crypto.bcrypt;
 
 import at.favre.lib.bytes.Bytes;
-
 import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
 import java.util.Locale;
@@ -57,6 +56,7 @@ public interface BCryptFormatter {
     final class Default implements BCryptFormatter {
 
         private final Radix64Encoder encoder;
+
         private final Charset defaultCharset;
 
         public Default(Radix64Encoder encoder, Charset defaultCharset) {
@@ -66,26 +66,7 @@ public interface BCryptFormatter {
 
         @Override
         public byte[] createHashMessage(BCrypt.HashData hashData) {
-            byte[] saltEncoded = encoder.encode(hashData.rawSalt);
-            byte[] hashEncoded = encoder.encode(hashData.rawHash);
-            byte[] costFactorBytes = String.format(Locale.US, "%02d", hashData.cost).getBytes(defaultCharset);
-
-            try {
-                ByteBuffer byteBuffer = ByteBuffer.allocate(hashData.version.versionIdentifier.length +
-                        costFactorBytes.length + 3 + saltEncoded.length + hashEncoded.length);
-                byteBuffer.put(BCrypt.SEPARATOR);
-                byteBuffer.put(hashData.version.versionIdentifier);
-                byteBuffer.put(BCrypt.SEPARATOR);
-                byteBuffer.put(costFactorBytes);
-                byteBuffer.put(BCrypt.SEPARATOR);
-                byteBuffer.put(saltEncoded);
-                byteBuffer.put(hashEncoded);
-                return byteBuffer.array();
-            } finally {
-                Bytes.wrapNullSafe(saltEncoded).mutable().secureWipe();
-                Bytes.wrapNullSafe(hashEncoded).mutable().secureWipe();
-                Bytes.wrapNullSafe(costFactorBytes).mutable().secureWipe();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

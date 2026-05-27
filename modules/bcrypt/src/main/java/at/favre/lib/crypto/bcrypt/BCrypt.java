@@ -4,7 +4,6 @@ import at.favre.lib.bytes.Bytes;
 import at.favre.lib.bytes.BytesTransformer;
 import at.favre.lib.bytes.BytesValidators;
 import at.favre.lib.bytes.MutableBytes;
-
 import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
@@ -19,6 +18,7 @@ import java.util.Objects;
  */
 @SuppressWarnings("WeakerAccess")
 public final class BCrypt {
+
     private static final Charset DEFAULT_CHARSET = StandardCharsets.UTF_8;
 
     /**
@@ -36,11 +36,11 @@ public final class BCrypt {
      */
     public static final int MAX_COST = 31;
 
-     /**
+    /**
      * The raw hash out length in byte
      */
     public static final int HASH_OUT_LENGTH = 23;
-    
+
     /**
      * Ascii hex pointer for '2'
      */
@@ -61,7 +61,7 @@ public final class BCrypt {
      * @return new bcrypt hash instance
      */
     public static Hasher withDefaults() {
-        return new Hasher(Version.VERSION_2A, new SecureRandom(), LongPasswordStrategies.strict(Version.VERSION_2A));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,7 +72,7 @@ public final class BCrypt {
      * @return new bcrypt hash instance
      */
     public static Hasher with(Version version) {
-        return new Hasher(version, new SecureRandom(), LongPasswordStrategies.strict(version));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,7 +84,7 @@ public final class BCrypt {
      * @return new bcrypt hash instance
      */
     public static Hasher with(SecureRandom secureRandom) {
-        return new Hasher(Version.VERSION_2A, secureRandom, LongPasswordStrategies.strict(Version.VERSION_2A));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,7 +96,7 @@ public final class BCrypt {
      * @return new bcrypt hash instance
      */
     public static Hasher with(LongPasswordStrategy longPasswordStrategy) {
-        return new Hasher(Version.VERSION_2A, new SecureRandom(), longPasswordStrategy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,7 +107,7 @@ public final class BCrypt {
      * @return new bcrypt hash instance
      */
     public static Hasher with(Version version, LongPasswordStrategy longPasswordStrategy) {
-        return new Hasher(version, new SecureRandom(), longPasswordStrategy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -119,7 +119,7 @@ public final class BCrypt {
      * @return new bcrypt hash instance
      */
     public static Hasher with(Version version, SecureRandom secureRandom, LongPasswordStrategy longPasswordStrategy) {
-        return new Hasher(version, secureRandom, longPasswordStrategy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,7 +128,7 @@ public final class BCrypt {
      * @return new verifier instance
      */
     public static Verifyer verifyer() {
-        return verifyer(null, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -138,7 +138,7 @@ public final class BCrypt {
      * @return new verifier instance
      */
     public static Verifyer verifyer(Version version) {
-        return new Verifyer(version, LongPasswordStrategies.strict(version));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,16 +151,20 @@ public final class BCrypt {
      * @return new verifier instance
      */
     public static Verifyer verifyer(Version version, LongPasswordStrategy longPasswordStrategy) {
-        return new Verifyer(version, longPasswordStrategy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Can create bcrypt hashes
      */
     public static final class Hasher {
+
         private final Charset defaultCharset = DEFAULT_CHARSET;
+
         private final Version version;
+
         private final SecureRandom secureRandom;
+
         private final LongPasswordStrategy longPasswordStrategy;
 
         private Hasher(Version version, SecureRandom secureRandom, LongPasswordStrategy longPasswordStrategy) {
@@ -183,7 +187,7 @@ public final class BCrypt {
          * @return bcrypt hash as a char array utf-8 encoded which includes version, cost-factor, salt and the raw hash (as radix64)
          */
         public char[] hashToChar(int cost, char[] password) {
-            return defaultCharset.decode(ByteBuffer.wrap(hash(cost, password))).array();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -202,7 +206,7 @@ public final class BCrypt {
          * @return bcrypt as utf-8 encoded String, which includes version, cost-factor, salt and the raw hash (as radix64)
          */
         public String hashToString(int cost, char[] password) {
-            return new String(hash(cost, password), defaultCharset);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -219,17 +223,7 @@ public final class BCrypt {
          * @return bcrypt hash utf-8 encoded byte array which includes version, cost-factor, salt and the raw hash (as radix64)
          */
         public byte[] hash(int cost, char[] password) {
-            if (password == null) {
-                throw new IllegalArgumentException("provided password must not be null");
-            }
-
-            byte[] passwordBytes = null;
-            try {
-                passwordBytes = Bytes.from(password, defaultCharset).array();
-                return hash(cost, Bytes.random(SALT_LENGTH, secureRandom).array(), passwordBytes);
-            } finally {
-                Bytes.wrapNullSafe(passwordBytes).mutable().secureWipe();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -246,7 +240,7 @@ public final class BCrypt {
          * @return bcrypt hash utf-8 encoded byte array which includes version, cost-factor, salt and the raw hash (as radix64)
          */
         public byte[] hash(int cost, byte[] password) {
-            return hash(cost, Bytes.random(SALT_LENGTH, secureRandom).array(), password);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -264,7 +258,7 @@ public final class BCrypt {
          * @return bcrypt hash utf-8 encoded byte array which includes version, cost-factor, salt and the raw hash (as radix64)
          */
         public byte[] hash(int cost, byte[] salt, byte[] password) {
-            return version.formatter.createHashMessage(hashRaw(cost, salt, password));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -282,40 +276,7 @@ public final class BCrypt {
          * @return the parts needed to parse the bcrypt hash message as raw byte arrays (salt, hash, cost, etc.)
          */
         public HashData hashRaw(int cost, byte[] salt, byte[] password) {
-            if (cost > MAX_COST || cost < MIN_COST) {
-                throw new IllegalArgumentException("cost factor must be between " + MIN_COST + " and " + MAX_COST + ", was " + cost);
-            }
-            if (salt == null) {
-                throw new IllegalArgumentException("salt must not be null");
-            }
-            if (salt.length != SALT_LENGTH) {
-                throw new IllegalArgumentException("salt must be exactly " + SALT_LENGTH + " bytes, was " + salt.length);
-            }
-            if (password == null) {
-                throw new IllegalArgumentException("provided password must not be null");
-            }
-
-            if (!version.appendNullTerminator && password.length == 0) {
-                throw new IllegalArgumentException("provided password must at least be length 1 if no null terminator is appended");
-            }
-
-            if (password.length > version.allowedMaxPwLength) {
-                password = longPasswordStrategy.derive(password);
-            }
-
-            byte[] pwWithNullTerminator = version.appendNullTerminator ? Bytes.wrap(password).append((byte) 0).array() : Bytes.wrap(password).copy().array();
-            // Note: pwWithNullTerminator may be longer than allowedMaxPwLength, which is not an issue because the NUL terminator
-            // only plays a part with shorter passwords that need to be cyclically repeated to provide the 72 bytes of keying
-            // material required by EksBlowfish key expansion.
-            try {
-                byte[] hash = new BCryptOpenBSDProtocol().cryptRaw(1L << (long) cost, salt, pwWithNullTerminator);
-                return new HashData(cost, version, salt, version.useOnly23bytesForHash ?
-                        Bytes.wrap(hash).resize(HASH_OUT_LENGTH, BytesTransformer.ResizeTransformer.Mode.RESIZE_KEEP_FROM_ZERO_INDEX).array() :
-                        hash
-                );
-            } finally {
-                Bytes.wrapNullSafe(pwWithNullTerminator).mutable().secureWipe();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -323,18 +284,22 @@ public final class BCrypt {
      * Holds the raw data of a bcrypt hash
      */
     public static final class HashData {
+
         /**
          * The cost (log2 factor) used to create the hash
          */
         public final int cost;
+
         /**
          * The used version
          */
         public final Version version;
+
         /**
          * The raw 16 bytes of the salt (not the radix64 encoded version)
          */
         public final byte[] rawSalt;
+
         /**
          * The raw 23 bytes of hash (not the radix64 encoded version)
          */
@@ -344,8 +309,7 @@ public final class BCrypt {
             Objects.requireNonNull(rawHash);
             Objects.requireNonNull(rawSalt);
             Objects.requireNonNull(version);
-            if (!Bytes.wrap(rawSalt).validate(BytesValidators.exactLength(16)) ||
-                    !Bytes.wrap(rawHash).validate(BytesValidators.or(BytesValidators.exactLength(23), BytesValidators.exactLength(24)))) {
+            if (!Bytes.wrap(rawSalt).validate(BytesValidators.exactLength(16)) || !Bytes.wrap(rawHash).validate(BytesValidators.or(BytesValidators.exactLength(23), BytesValidators.exactLength(24)))) {
                 throw new IllegalArgumentException("salt must be exactly 16 bytes and hash 23 bytes long");
             }
             this.cost = cost;
@@ -358,37 +322,22 @@ public final class BCrypt {
          * Internally wipe the salt and hash byte arrays
          */
         public void wipe() {
-            Bytes.wrapNullSafe(rawSalt).mutable().secureWipe();
-            Bytes.wrapNullSafe(rawHash).mutable().secureWipe();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object o) {
-            if (this == o) return true;
-            if (o == null || getClass() != o.getClass()) return false;
-            HashData hashData = (HashData) o;
-            return cost == hashData.cost &&
-                    version == hashData.version &&
-                    Bytes.wrap(rawSalt).equalsConstantTime(hashData.rawSalt) &&
-                    Bytes.wrap(rawHash).equalsConstantTime(hashData.rawHash);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            int result = Objects.hash(cost, version);
-            result = 31 * result + Arrays.hashCode(rawSalt);
-            result = 31 * result + Arrays.hashCode(rawHash);
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "HashData{" +
-                    "cost=" + cost +
-                    ", version=" + version +
-                    ", rawSalt=" + Bytes.wrap(rawSalt).encodeHex() +
-                    ", rawHash=" + Bytes.wrap(rawHash).encodeHex() +
-                    '}';
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -396,8 +345,11 @@ public final class BCrypt {
      * Can verify bcrypt hashes
      */
     public static final class Verifyer {
+
         private final Charset defaultCharset = DEFAULT_CHARSET;
+
         private final LongPasswordStrategy longPasswordStrategy;
+
         private final Version version;
 
         private Verifyer(Version version, LongPasswordStrategy longPasswordStrategy) {
@@ -419,7 +371,7 @@ public final class BCrypt {
          * @return result object, see {@link Result} for more info
          */
         public Result verifyStrict(byte[] password, byte[] bcryptHash) {
-            return innerVerifyBytes(password, bcryptHash, true);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -433,7 +385,7 @@ public final class BCrypt {
          * @return result object, see {@link Result} for more info
          */
         public Result verify(byte[] password, byte[] bcryptHash) {
-            return innerVerifyBytes(password, bcryptHash, false);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -450,7 +402,7 @@ public final class BCrypt {
          * @return result object, see {@link Result} for more info
          */
         public Result verifyStrict(char[] password, char[] bcryptHash) {
-            return innerVerifyChar(password, bcryptHash, true);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -464,7 +416,7 @@ public final class BCrypt {
          * @return result object, see {@link Result} for more info
          */
         public Result verify(char[] password, char[] bcryptHash) {
-            return innerVerifyChar(password, bcryptHash, false);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -480,7 +432,7 @@ public final class BCrypt {
          * @return result object, see {@link Result} for more info
          */
         public Result verify(char[] password, CharSequence bcryptHash) {
-            return innerVerifyChar(password, toCharArray(bcryptHash), false);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -498,9 +450,7 @@ public final class BCrypt {
          * @return result object, see {@link Result} for more info
          */
         public Result verify(char[] password, byte[] bcryptHash) {
-            try (MutableBytes pw = Bytes.from(password, defaultCharset).mutable()) {
-                return innerVerifyBytes(pw.array(), bcryptHash, false);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -539,11 +489,9 @@ public final class BCrypt {
          */
         private Result innerVerifyBytes(byte[] password, byte[] bcryptHash, boolean strict) {
             Objects.requireNonNull(bcryptHash);
-
             try {
                 final Version usedVersion;
                 final HashData hashData;
-
                 if (this.version == null) {
                     hashData = Version.VERSION_2A.parser.parse(bcryptHash);
                     usedVersion = hashData.version;
@@ -551,17 +499,14 @@ public final class BCrypt {
                     usedVersion = this.version;
                     hashData = usedVersion.parser.parse(bcryptHash);
                 }
-
                 if (strict) {
                     if (this.version == null) {
-                        throw new IllegalArgumentException("Using strict requires to define a Version. " +
-                                "Try 'BCrypt.verifier(Version.VERSION_2A)'.");
+                        throw new IllegalArgumentException("Using strict requires to define a Version. " + "Try 'BCrypt.verifier(Version.VERSION_2A)'.");
                     }
                     if (hashData.version != this.version) {
                         return new Result(hashData, false);
                     }
                 }
-
                 return verifyBCrypt(usedVersion, determinePasswordStrategy(usedVersion), password, hashData.cost, hashData.rawSalt, hashData.rawHash);
             } catch (IllegalBCryptFormatException e) {
                 return new Result(e);
@@ -593,7 +538,7 @@ public final class BCrypt {
          * @return result object, see {@link Result} for more info
          */
         public Result verify(byte[] password, HashData bcryptHashData) {
-            return verify(password, bcryptHashData.cost, bcryptHashData.rawSalt, bcryptHashData.rawHash);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -613,17 +558,14 @@ public final class BCrypt {
          * @return result object, see {@link Result} for more info
          */
         public Result verify(byte[] password, int cost, byte[] salt, byte[] rawBcryptHash23Bytes) {
-            Version usedVersion = this.version == null ? Version.VERSION_2A : this.version;
-            return verifyBCrypt(usedVersion, determinePasswordStrategy(usedVersion), password, cost, salt, rawBcryptHash23Bytes);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
          * Raw bcrypt verification
          */
-        private static Result verifyBCrypt(Version version, LongPasswordStrategy longPasswordStrategy,
-                                           byte[] password, int cost, byte[] salt, byte[] rawBcryptHash23Bytes) {
-            HashData hashData = BCrypt.with(Objects.requireNonNull(version), Objects.requireNonNull(longPasswordStrategy))
-                    .hashRaw(cost, Objects.requireNonNull(salt), Objects.requireNonNull(password));
+        private static Result verifyBCrypt(Version version, LongPasswordStrategy longPasswordStrategy, byte[] password, int cost, byte[] salt, byte[] rawBcryptHash23Bytes) {
+            HashData hashData = BCrypt.with(Objects.requireNonNull(version), Objects.requireNonNull(longPasswordStrategy)).hashRaw(cost, Objects.requireNonNull(salt), Objects.requireNonNull(password));
             return new Result(hashData, Bytes.wrap(hashData.rawHash).equalsConstantTime(Objects.requireNonNull(rawBcryptHash23Bytes)));
         }
     }
@@ -632,6 +574,7 @@ public final class BCrypt {
      * Result of a bcrypt hash verification
      */
     public static final class Result {
+
         /**
          * The parts of the modular crypt format (salt, raw hash, cost factor, version)
          */
@@ -669,28 +612,17 @@ public final class BCrypt {
 
         @Override
         public boolean equals(Object o) {
-            if (this == o) return true;
-            if (o == null || getClass() != o.getClass()) return false;
-            Result result = (Result) o;
-            return validFormat == result.validFormat &&
-                    verified == result.verified &&
-                    Objects.equals(details, result.details) &&
-                    Objects.equals(formatErrorMessage, result.formatErrorMessage);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return Objects.hash(details, validFormat, verified, formatErrorMessage);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "Result{" +
-                    "details=" + details +
-                    ", validFormat=" + validFormat +
-                    ", verified=" + verified +
-                    ", formatErrorMessage='" + formatErrorMessage + '\'' +
-                    '}';
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -700,7 +632,9 @@ public final class BCrypt {
      * See: <a href="https://passlib.readthedocs.io/en/stable/modular_crypt_format.html">modular_crypt_format</a>
      */
     public static final class Version {
+
         private static final BCryptFormatter DEFAULT_FORMATTER = new BCryptFormatter.Default(new Radix64Encoder.Default(), BCrypt.DEFAULT_CHARSET);
+
         private static final BCryptParser DEFAULT_PARSER = new BCryptParser.Default(new Radix64Encoder.Default(), BCrypt.DEFAULT_CHARSET);
 
         /**
@@ -726,7 +660,7 @@ public final class BCrypt {
          * - the string must be UTF-8 encoded
          * - the null terminator must be included
          */
-        public static final Version VERSION_2A = new Version(new byte[]{MAJOR_VERSION, 0x61}, DEFAULT_FORMATTER, DEFAULT_PARSER);
+        public static final Version VERSION_2A = new Version(new byte[] { MAJOR_VERSION, 0x61 }, DEFAULT_FORMATTER, DEFAULT_PARSER);
 
         /**
          * $2b$ (2014/02)
@@ -735,7 +669,7 @@ public final class BCrypt {
          * in an unsigned char (i.e. 8-bit Byte). If a password was longer than 255 characters, it would overflow
          * and wrap at 255. To recognize possible incorrect hashes, a new version was created.
          */
-        public static final Version VERSION_2B = new Version(new byte[]{MAJOR_VERSION, 0x62}, DEFAULT_FORMATTER, DEFAULT_PARSER);
+        public static final Version VERSION_2B = new Version(new byte[] { MAJOR_VERSION, 0x62 }, DEFAULT_FORMATTER, DEFAULT_PARSER);
 
         /**
          * $2x$ (2011)
@@ -744,27 +678,27 @@ public final class BCrypt {
          * recognize old hashes. It was mis-handling characters with the 8th bit set. Nobody else, including canonical
          * OpenBSD, adopted the idea of 2x/2y so this version marker change was limited to crypt_blowfish.
          */
-        public static final Version VERSION_2X = new Version(new byte[]{MAJOR_VERSION, 0x78}, DEFAULT_FORMATTER, DEFAULT_PARSER);
+        public static final Version VERSION_2X = new Version(new byte[] { MAJOR_VERSION, 0x78 }, DEFAULT_FORMATTER, DEFAULT_PARSER);
 
         /**
          * $2y$ (2011)
          * <p>
          * See {@link #VERSION_2X}
          */
-        public static final Version VERSION_2Y = new Version(new byte[]{MAJOR_VERSION, 0x79}, DEFAULT_FORMATTER, DEFAULT_PARSER);
+        public static final Version VERSION_2Y = new Version(new byte[] { MAJOR_VERSION, 0x79 }, DEFAULT_FORMATTER, DEFAULT_PARSER);
 
         /**
          * $2y$ (2011) without the null terminator
          * <p>
          * See {@link #VERSION_2Y}
          */
-        public static final Version VERSION_2Y_NO_NULL_TERMINATOR = new Version(new byte[]{MAJOR_VERSION, 0x79}, true, false, MAX_PW_LENGTH_BYTE, DEFAULT_FORMATTER, DEFAULT_PARSER);
+        public static final Version VERSION_2Y_NO_NULL_TERMINATOR = new Version(new byte[] { MAJOR_VERSION, 0x79 }, true, false, MAX_PW_LENGTH_BYTE, DEFAULT_FORMATTER, DEFAULT_PARSER);
 
         /**
          * This mirrors how Bouncy Castle creates bcrypt hashes: with 24 byte out and without null-terminator. Gets a fake
          * version descriptor.
          */
-        public static final Version VERSION_BC = new Version(new byte[]{MAJOR_VERSION, 0x63}, false, false, MAX_PW_LENGTH_BYTE, DEFAULT_FORMATTER, DEFAULT_PARSER);
+        public static final Version VERSION_BC = new Version(new byte[] { MAJOR_VERSION, 0x63 }, false, false, MAX_PW_LENGTH_BYTE, DEFAULT_FORMATTER, DEFAULT_PARSER);
 
         /**
          * List of supported versions
@@ -827,7 +761,6 @@ public final class BCrypt {
             this.allowedMaxPwLength = allowedMaxPwLength;
             this.formatter = formatter;
             this.parser = parser;
-
             if (allowedMaxPwLength > MAX_PW_LENGTH_BYTE) {
                 throw new IllegalArgumentException("allowed max pw length cannot be gt " + MAX_PW_LENGTH_BYTE);
             }
@@ -835,25 +768,17 @@ public final class BCrypt {
 
         @Override
         public boolean equals(Object o) {
-            if (this == o) return true;
-            if (o == null || getClass() != o.getClass()) return false;
-            Version version = (Version) o;
-            return useOnly23bytesForHash == version.useOnly23bytesForHash &&
-                    appendNullTerminator == version.appendNullTerminator &&
-                    allowedMaxPwLength == version.allowedMaxPwLength &&
-                    Arrays.equals(versionIdentifier, version.versionIdentifier);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            int result = Objects.hash(useOnly23bytesForHash, appendNullTerminator, allowedMaxPwLength);
-            result = 31 * result + Arrays.hashCode(versionIdentifier);
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "$" + new String(versionIdentifier) + "$";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

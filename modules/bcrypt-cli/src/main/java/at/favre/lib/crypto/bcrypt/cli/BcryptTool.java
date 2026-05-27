@@ -2,7 +2,6 @@ package at.favre.lib.crypto.bcrypt.cli;
 
 import at.favre.lib.bytes.Bytes;
 import at.favre.lib.crypto.bcrypt.BCrypt;
-
 import java.io.PrintStream;
 import java.nio.ByteBuffer;
 import java.nio.CharBuffer;
@@ -13,6 +12,7 @@ import java.nio.charset.StandardCharsets;
  * A simple cli tool that can hash and verify bcrypt hashes
  */
 public final class BcryptTool {
+
     private BcryptTool() {
     }
 
@@ -28,7 +28,7 @@ public final class BcryptTool {
      * @param args
      */
     public static void main(String[] args) {
-        System.exit(execute(CLIParser.parse(args), System.out, System.err));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -40,29 +40,7 @@ public final class BcryptTool {
      * @return the exit code of the tool
      */
     static int execute(Arg arguments, PrintStream stream, PrintStream errorStream) {
-        if (arguments == null) {
-            return 2;
-        }
-
-        if (arguments.checkBcryptHash != null) { // verify mode
-            BCrypt.Result result = BCrypt.verifyer().verify(arguments.password, arguments.checkBcryptHash);
-            if (!result.validFormat) {
-                System.err.println("Invalid bcrypt format.");
-                return 3;
-            }
-
-            if (result.verified) {
-                stream.println("Hash verified.");
-            } else {
-                errorStream.println("Provided hash does not verify against given password.");
-                return 1;
-            }
-        } else { // hash mode
-            byte[] salt = arguments.salt == null ? Bytes.random(16).array() : arguments.salt;
-            byte[] hash = BCrypt.withDefaults().hash(arguments.costFactor, salt, charArrayToByteArray(arguments.password, StandardCharsets.UTF_8));
-            stream.println(new String(hash, StandardCharsets.UTF_8));
-        }
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static byte[] charArrayToByteArray(char[] charArray, Charset charset) {
@@ -73,6 +51,6 @@ public final class BcryptTool {
     }
 
     static String jarVersion() {
-        return BcryptTool.class.getPackage().getImplementationVersion();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

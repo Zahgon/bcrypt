@@ -7,6 +7,7 @@ import java.util.Objects;
  */
 @SuppressWarnings("WeakerAccess")
 public final class LongPasswordStrategies {
+
     private LongPasswordStrategies() {
     }
 
@@ -17,7 +18,7 @@ public final class LongPasswordStrategies {
      * @return new instance
      */
     public static LongPasswordStrategy truncate(BCrypt.Version version) {
-        return new LongPasswordStrategy.TruncateStrategy(Objects.requireNonNull(version).allowedMaxPwLength);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -27,7 +28,7 @@ public final class LongPasswordStrategies {
      * @return new instance
      */
     public static LongPasswordStrategy hashSha512(BCrypt.Version version) {
-        return new LongPasswordStrategy.Sha512DerivationStrategy(Objects.requireNonNull(version).allowedMaxPwLength);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -37,7 +38,7 @@ public final class LongPasswordStrategies {
      * @return new instance
      */
     public static LongPasswordStrategy strict(BCrypt.Version version) {
-        return new LongPasswordStrategy.StrictMaxPasswordLengthStrategy(Objects.requireNonNull(version).allowedMaxPwLength);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,6 +47,6 @@ public final class LongPasswordStrategies {
      * @return new instance
      */
     public static LongPasswordStrategy none() {
-        return new LongPasswordStrategy.PassThroughStrategy();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
